@@ -8,6 +8,9 @@
 [Pp]ublish/
 !publish/.gitkeep
 
+# Release 打包暂存
+[Aa]rtifacts/
+
 # ---- Visual Studio / Rider / VS Code ----
 .vs/
 *.user
