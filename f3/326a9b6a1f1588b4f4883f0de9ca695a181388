@@ -1,0 +1,80 @@
+README.md
+  s_4cb3f370493e63::t_5ac1a61dd7f02d 1-14,16-81,83-101
+  s_4cb3f370493e63::t_8dac9e213ec608 15,82
+.gitignore
+  s_4cb3f370493e63::t_92606db6c776b5 1-64
+---
+{
+  "schema_version": "authorship/3.1.0",
+  "git_ai_version": "2.2.55",
+  "base_commit_sha": "f3326a9b6a1f1588b4f4883f0de9ca695a181388",
+  "prompts": {
+    "s_4cb3f370493e63::t_5ac1a61dd7f02d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>",
+      "messages": [],
+      "total_additions": 1319,
+      "total_deletions": 2,
+      "accepted_lines": 99,
+      "overriden_lines": 0
+    },
+    "s_4cb3f370493e63::t_8dac9e213ec608": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>",
+      "messages": [],
+      "total_additions": 1319,
+      "total_deletions": 2,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    },
+    "s_4cb3f370493e63::t_92606db6c776b5": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>",
+      "messages": [],
+      "total_additions": 1319,
+      "total_deletions": 2,
+      "accepted_lines": 64,
+      "overriden_lines": 0
+    },
+    "s_4cb3f370493e63::t_e477893e1f37d2": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>",
+      "messages": [],
+      "total_additions": 1319,
+      "total_deletions": 2,
+      "accepted_lines": 1152,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_5967940a7ac35d": {
+      "author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>"
+    }
+  },
+  "sessions": {
+    "s_4cb3f370493e63": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>"
+    }
+  }
+}
