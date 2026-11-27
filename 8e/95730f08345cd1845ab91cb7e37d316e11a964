@@ -1,0 +1,38 @@
+.gitignore
+  s_4cb3f370493e63::t_f86ede76648961 59-61
+---
+{
+  "schema_version": "authorship/3.1.0",
+  "git_ai_version": "2.2.55",
+  "base_commit_sha": "8e95730f08345cd1845ab91cb7e37d316e11a964",
+  "prompts": {
+    "s_4cb3f370493e63::t_f86ede76648961": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 0,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_5967940a7ac35d": {
+      "author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>"
+    }
+  },
+  "sessions": {
+    "s_4cb3f370493e63": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "76dbddc4-6873-4186-bc87-6e4463da8a1a",
+        "model": "customendpoint/专属/origin-deepseek-v4-1-flash"
+      },
+      "human_author": "v-shengsongtao <v-shengsongtao@ruijie.com.cn>"
+    }
+  }
+}
