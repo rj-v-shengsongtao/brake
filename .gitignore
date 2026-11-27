@@ -56,6 +56,9 @@ project.nuget.cache
 *.bak
 *.orig
 *~
+
+# 源码改动前的本地备份（如 BrakeApp.cs.before-peak-restore）
+*.before-*
 Thumbs.db
 desktop.ini
 .DS_Store
