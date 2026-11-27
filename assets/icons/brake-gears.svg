@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="56" viewBox="0 0 200 56" role="img" aria-labelledby="title desc">
+  <title id="title">CopilotBrake gear states</title>
+  <desc id="desc">Five 40 by 28 frames per row: unlimited, 1000, 500, 300, 100. Top row: normal. Bottom row: pending.</desc>
+  <defs>
+    <g id="gauge">
+      <path d="M14 3.75a7.75 7.75 0 0 0-6 12.66L7 20l4.18-1.49A7.75 7.75 0 1 0 14 3.75Z" fill="#263746" stroke="#afc0d0" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M11.5 10h5m-5 3.25h3" fill="none" stroke="#dbe8f2" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M7 24h4m3 0h4m3 0h4m3 0h4" fill="none" stroke="#4c5965" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path id="pad" d="M26.75 4.5h2.4l.9-.95 1.2 1.1-.65 1.15a9.6 9.6 0 0 1 0 11.4l.65 1.15-1.2 1.1-.9-.95h-2.4a.7.7 0 0 1-.51-1.18 8.8 8.8 0 0 0 0-11.64.7.7 0 0 1 .51-1.18Z"/>
+    <g id="clock" fill="none" stroke="#ffba64" stroke-width="1.25">
+      <circle cx="35" cy="6" r="3.25" fill="#252526"/>
+      <path d="M35 4.5v1.75h1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="stage-unlimited">
+      <use xlink:href="#gauge"/>
+      <use xlink:href="#pad" fill="#85939f"/>
+    </g>
+    <g id="stage-1000">
+      <use xlink:href="#gauge"/>
+      <use xlink:href="#pad" transform="translate(-1.25 0)" fill="#fb9a59"/>
+      <path d="M7 24h4" fill="none" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="stage-500">
+      <use xlink:href="#gauge"/>
+      <use xlink:href="#pad" transform="translate(-2.75 0)" fill="#fb9a59"/>
+      <path d="M7 24h4m3 0h4" fill="none" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="stage-300">
+      <use xlink:href="#gauge"/>
+      <use xlink:href="#pad" transform="translate(-4.25 0)" fill="#fb9a59"/>
+      <path d="M7 24h4m3 0h4m3 0h4" fill="none" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="stage-100">
+      <use xlink:href="#gauge"/>
+      <use xlink:href="#pad" transform="translate(-5.75 0)" fill="#fb9a59"/>
+      <path d="m28.5 6 1.5-1.5m.45 7h2m-4 5.5 1.5 1.5" fill="none" stroke="#ffd098" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M7 24h4m3 0h4m3 0h4m3 0h4" fill="none" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <view id="gear-unlimited" viewBox="0 0 40 28"/>
+  <view id="gear-1000" viewBox="40 0 40 28"/>
+  <view id="gear-500" viewBox="80 0 40 28"/>
+  <view id="gear-300" viewBox="120 0 40 28"/>
+  <view id="gear-100" viewBox="160 0 40 28"/>
+  <view id="gear-unlimited-pending" viewBox="0 28 40 28"/>
+  <view id="gear-1000-pending" viewBox="40 28 40 28"/>
+  <view id="gear-500-pending" viewBox="80 28 40 28"/>
+  <view id="gear-300-pending" viewBox="120 28 40 28"/>
+  <view id="gear-100-pending" viewBox="160 28 40 28"/>
+
+  <use xlink:href="#stage-unlimited"/>
+  <use xlink:href="#stage-1000" x="40"/>
+  <use xlink:href="#stage-500" x="80"/>
+  <use xlink:href="#stage-300" x="120"/>
+  <use xlink:href="#stage-100" x="160"/>
+
+  <g transform="translate(0 28)">
+    <use xlink:href="#stage-unlimited"/>
+    <use xlink:href="#clock"/>
+  </g>
+  <g transform="translate(40 28)">
+    <use xlink:href="#stage-1000"/>
+    <use xlink:href="#clock"/>
+  </g>
+  <g transform="translate(80 28)">
+    <use xlink:href="#stage-500"/>
+    <use xlink:href="#clock"/>
+  </g>
+  <g transform="translate(120 28)">
+    <use xlink:href="#stage-300"/>
+    <use xlink:href="#clock"/>
+  </g>
+  <g transform="translate(160 28)">
+    <use xlink:href="#stage-100"/>
+    <use xlink:href="#clock"/>
+  </g>
+</svg>

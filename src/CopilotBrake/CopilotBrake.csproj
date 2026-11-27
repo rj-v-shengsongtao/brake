@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CopilotBrake</AssemblyName>
+    <RootNamespace>CopilotBrake</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/icons/brake-app.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!--
+      纯 P/Invoke + 裸虚表调 COM，不用 WinForms，也不用 Interop.UIAutomationClient。
+      WinForms 与裁剪/AOT 互斥（NETSDK1175）；Interop.UIAutomationClient 的
+      coclass 与 RCW 依赖运行时 COM 编组，AOT 下同样不可用。
+      两者都换成自写实现：界面见 NativeSettingsWindow.cs，UIA 见 UiaNative.cs。
+    -->
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <TrimMode>full</TrimMode>
+    <IlcOptimizationPreference>Size</IlcOptimizationPreference>
+    <StripSymbols>true</StripSymbols>
+
+    <!--
+      固定发布目录：AOT 版产物永远落在这里，不要在命令行临时用 -o 指定。
+      目标：D:\tasks\brake\publish\AOT\
+    -->
+    <PublishDir>$(MSBuildProjectDirectory)\..\..\publish\AOT\</PublishDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SettingsForm.cs 是 WinForms 实现，AOT 下不可用；等效实现见 NativeSettingsWindow.cs。 -->
+    <Compile Remove="SettingsForm.cs" />
+    <PackageReference Include="Svg" Version="3.4.7" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+    <EmbeddedResource Include="../../assets/icons/brake-gears.svg" LogicalName="brake-gears.svg" />
+    <EmbeddedResource Include="../../assets/icons/brake-tray-light.svg" LogicalName="brake-tray-light.svg" />
+    <EmbeddedResource Include="../../assets/icons/brake-tray-dark.svg" LogicalName="brake-tray-dark.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Svg/ExCSS 用反射解析样式，裁剪会误删，保留整程序集。 -->
+    <TrimmerRootAssembly Include="Svg" />
+    <TrimmerRootAssembly Include="ExCSS" />
+  </ItemGroup>
+
+</Project>

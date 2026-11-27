@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="title">
+  <title id="title">CopilotBrake - light foreground</title>
+  <g fill="#f5f8fc">
+    <path fill-rule="evenodd" d="M7 3a4.5 4.5 0 0 0-3.6 7.2L2.5 13l3.2-1.2A4.5 4.5 0 1 0 7 3ZM5 6h4v1.2H5V6Zm0 2h2.5v1.2H5V8Z"/>
+    <path d="M10.9 2.5h1.4l.5-.8 1.3.9-.5.9a6.5 6.5 0 0 1 0 8l.5.9-1.3.9-.5-.8h-1.4a.45.45 0 0 1-.28-.8 5.35 5.35 0 0 0 0-8.4.45.45 0 0 1 .28-.8Z"/>
+  </g>
+</svg>

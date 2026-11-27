@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CopilotBrake</AssemblyName>
+    <RootNamespace>CopilotBrake</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/icons/brake-app.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!--
+      固定发布目录：Recovered（WinForms 参照版）产物永远落在这里，
+      不要在命令行临时用 -o 指定。
+      目标：D:\tasks\brake\publish\Recovered\
+    -->
+    <PublishDir>$(MSBuildProjectDirectory)\..\..\publish\Recovered\</PublishDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
+    <PackageReference Include="Svg" Version="3.4.7" />
+    <EmbeddedResource Include="../../assets/icons/brake-gears.svg" LogicalName="brake-gears.svg" />
+    <EmbeddedResource Include="../../assets/icons/brake-tray-light.svg" LogicalName="brake-tray-light.svg" />
+    <EmbeddedResource Include="../../assets/icons/brake-tray-dark.svg" LogicalName="brake-tray-dark.svg" />
+  </ItemGroup>
+
+</Project>

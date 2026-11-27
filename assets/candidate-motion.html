@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刹车片 · 切档动效对照</title>
+<style>
+  :root { color-scheme: dark; --ink: #eeeaec; --muted: #aaa4aa; --coral: #ff977f; --mint: #a5e7c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at 50% 0%, #262124, #161618 56%); min-height: 100vh; font: 13px "Microsoft YaHei UI", sans-serif; }
+  main { width: min(100% - 24px, 632px); margin: 22px auto; }
+  header, .sample { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 19px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  .palettes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .palettes button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; background: #292629; border: 1px solid #555054; border-radius: 6px; }
+  .palettes button[aria-pressed="true"] { border-color: #e4dce3; }
+  .swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--swatch); }
+  main[data-palette="glacier"] { --coral: #89c9ff; --mint: #bde7a7; }
+  main[data-palette="amber"] { --coral: #ffca75; --mint: #85ddd6; }
+  main[data-palette="berry"] { --coral: #f7a7ce; --mint: #a7dcf4; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .tools button { min-height: 32px; padding: 4px 9px; background: #292629; border: 1px solid #555054; border-radius: 6px; }
+  .tools button:hover { background: #3b3236; }
+  .tools #compare { border-color: #c77969; color: var(--coral); }
+  button:focus-visible, .bar:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+  #samples { margin-top: 14px; border-block: 1px solid #4b4248; }
+  .sample { padding: 10px 0; }
+  .sample + .sample { border-top: 1px solid #373136; }
+  h2 { margin: 0; font-size: 13px; font-weight: 650; }
+  h2 span { margin-right: 8px; color: var(--muted); font: 13px Bahnschrift, sans-serif; }
+  .bar { --state: var(--coral); position: relative; width: min(100%, 344px); height: 40px; display: grid; grid-template-columns: minmax(64px, 98fr) minmax(33px, 44fr) 5px repeat(4, minmax(33px, 44fr)) minmax(16px, 21fr); align-items: center; flex: none; overflow: hidden; white-space: nowrap; border: 1px solid #4d4147; border-radius: 8px; background: linear-gradient(#2d2a30, #232126); }
+  .bar.release { --state: var(--mint); border-color: #404c47; }
+  .brand { display: flex; align-items: center; font-weight: 650; font-size: 12px; pointer-events: none; }
+  .gear { width: 40px; height: 28px; flex: none; background: url(icons/brake-gears.svg) var(--gear, -120px) 0 no-repeat; }
+  .slot { z-index: 1; height: 30px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #e4dce3; font: 14px Bahnschrift, sans-serif; font-variant-numeric: tabular-nums; }
+  .slot:hover { box-shadow: inset 0 0 0 1px #fff4; }
+  .slot:focus-visible { outline-offset: -2px; }
+  .slot[aria-pressed="true"] { color: #251b1e; font-weight: 700; font-size: 16px; }
+  .bar.moving .slot[aria-pressed="true"] { color: var(--state); }
+  .bar .run { font: 12px "Microsoft YaHei UI", sans-serif; }
+  .bar .run[aria-pressed="true"] { font-size: 12px; }
+  .divider { width: 1px; height: 14px; justify-self: center; background: #645962; }
+  .unit { justify-self: center; margin-left: 3px; color: var(--muted); font-size: 10px; }
+  .marker { position: absolute; left: 0; top: 4px; height: 30px; border-radius: 7px; background: var(--state); pointer-events: none; }
+  .cyber .marker { background: color-mix(in srgb, var(--state) 14%, #222025); border: 1px solid var(--state); border-radius: 3px; box-shadow: inset 0 0 8px color-mix(in srgb, var(--state) 30%, transparent); }
+  .cyber .slot[aria-pressed="true"] { color: var(--state); }
+  .status { margin: 9px 0 0; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <header>
+    <h1>刹车片 · 切档动效对照</h1>
+    <div class="tools" role="group" aria-label="同步试档">
+      <button type="button" id="compare" title="慢放比较 300 和 500 之间的一次换档">慢放对照 · ⅓×</button>
+      <button type="button" data-step="-1" title="上一档" aria-label="上一档">←</button>
+      <button type="button" data-step="1" title="下一档" aria-label="下一档">→</button>
+      <button type="button" id="burst">连续三档</button>
+      <button type="button" id="wrap">1000 ↔ 执行</button>
+    </div>
+  </header>
+  <div class="palettes" role="group" aria-label="候选条配色">
+    <button type="button" data-palette="original" aria-pressed="true"><span class="swatch" style="--swatch:#ff977f"></span><span class="swatch" style="--swatch:#a5e7c7"></span>珊瑚薄荷</button>
+    <button type="button" data-palette="glacier" aria-pressed="false"><span class="swatch" style="--swatch:#89c9ff"></span><span class="swatch" style="--swatch:#bde7a7"></span>冰蓝青柠</button>
+    <button type="button" data-palette="amber" aria-pressed="false"><span class="swatch" style="--swatch:#ffca75"></span><span class="swatch" style="--swatch:#85ddd6"></span>琥珀湖青</button>
+    <button type="button" data-palette="berry" aria-pressed="false"><span class="swatch" style="--swatch:#f7a7ce"></span><span class="swatch" style="--swatch:#a7dcf4"></span>莓粉雾蓝</button>
+  </div>
+  <div id="samples"></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<template id="sample">
+  <section class="sample">
+    <h2></h2>
+    <div class="bar" role="group" tabindex="0">
+      <span class="brand"><span class="gear" aria-hidden="true"></span>刹车片</span>
+      <span class="marker" aria-hidden="true"></span>
+      <button type="button" class="slot run">执行</button><span class="divider" aria-hidden="true"></span>
+      <button type="button" class="slot">100</button><button type="button" class="slot">300</button>
+      <button type="button" class="slot">500</button><button type="button" class="slot">1000</button>
+      <span class="unit" aria-hidden="true">字</span>
+    </div>
+  </section>
+</template>
+<script>
+  const variants = [
+    ['A', '粘滞虫', 'worm', 235], ['B', '果冻态', 'jelly', 270], ['C', '赛博线框', 'cyber', 230],
+    ['D', '磁吸卡扣', 'snap', 205], ['E', '粘滞虫 + 磁吸卡扣', 'hybrid', 260]
+  ];
+  const labels = ['执行', '100', '300', '500', '1000'];
+  const template = document.querySelector('#sample');
+  const status = document.querySelector('#status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const paletteButtons = [...document.querySelectorAll('.palettes button')];
+  for (const button of paletteButtons) {
+    button.addEventListener('click', () => {
+      button.closest('main').dataset.palette = button.dataset.palette;
+      for (const option of paletteButtons) option.setAttribute('aria-pressed', option === button);
+    });
+  }
+  const samples = variants.map(([letter, name, style, duration]) => {
+    const row = template.content.firstElementChild.cloneNode(true);
+    const heading = row.querySelector('h2');
+    const ordinal = document.createElement('span');
+    ordinal.textContent = letter;
+    heading.append(ordinal, name);
+    heading.id = `title-${style}`;
+    const bar = row.querySelector('.bar');
+    bar.classList.add(style);
+    bar.setAttribute('aria-labelledby', heading.id);
+    document.querySelector('#samples').append(row);
+    return { bar, style, duration, slots: [...bar.querySelectorAll('.slot')], marker: bar.querySelector('.marker'), animation: null };
+  });
+
+  let selected = 2;
+  let timers = [];
+  let wheelRemainder = 0;
+  let lastWheel = 0;
+  const cycle = value => (value % labels.length + labels.length) % labels.length;
+  const geometry = (left, width) => ({ left: `${left}px`, width: `${width}px` });
+
+  function frames(style, from, target, oldSlot, direction, distant) {
+    const center = target.left + target.width / 2;
+    const targetFrame = geometry(target.left, target.width);
+    const atScale = (scale, transform, offset) => ({ ...geometry(center - target.width * scale / 2, target.width * scale), transform, offset });
+    if (style === 'jelly') {
+      return [atScale(.78, 'scaleY(1.11)', 0), atScale(1.15, 'scaleY(.76)', .30), atScale(.96, 'scaleY(1.07)', .62), atScale(1, 'none', 1)];
+    }
+    if (style === 'cyber') {
+      const hidden = direction > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+      return [{ ...from, opacity: 1, clipPath: 'inset(0)' }, { ...from, opacity: 0, offset: .18 },
+        { ...targetFrame, opacity: 0, clipPath: hidden, offset: .19 },
+        { ...targetFrame, opacity: 1, clipPath: 'inset(0)', offset: .76 }, { ...targetFrame, opacity: 1, clipPath: 'inset(0)' }];
+    }
+    if (distant) {
+      return [{ ...from, opacity: 1 }, { ...geometry(oldSlot - 6 + direction * 4, 12), opacity: 0, offset: .35 },
+        { ...geometry(center - 8 - direction * 5, 16), opacity: 0, offset: .36 }, { ...targetFrame, opacity: 1 }];
+    }
+    const startLeft = parseFloat(from.left);
+    const startRight = startLeft + parseFloat(from.width);
+    if (style === 'snap') {
+      return [from, { ...geometry(target.left + direction * 5, target.width), offset: .67 }, targetFrame];
+    }
+    const stretchLeft = direction > 0 ? Math.max(startLeft, target.left - target.width * .73) : target.left;
+    const stretchRight = direction > 0 ? target.left + target.width : Math.min(startRight, target.left + target.width * 1.73);
+    const stretched = { ...geometry(stretchLeft, Math.max(target.width, stretchRight - stretchLeft)), offset: .38 };
+    return style === 'hybrid'
+      ? [from, stretched, { ...geometry(target.left + direction * 5, target.width - 2), offset: .74 }, targetFrame]
+      : [from, stretched, targetFrame];
+  }
+
+  function render(previous, animate, direction, slowPreview = false) {
+    for (const sample of samples) {
+      const { bar, slots, marker, style, duration } = sample;
+      const computed = getComputedStyle(marker);
+      const from = { left: computed.left, width: computed.width, opacity: computed.opacity };
+      sample.animation?.cancel();
+      sample.animation = null;
+      bar.classList.remove('moving');
+      bar.classList.toggle('release', selected === 0);
+      bar.style.setProperty('--gear', `${(selected === 0 ? 0 : selected - 5) * 40}px`);
+      slots.forEach((slot, index) => slot.setAttribute('aria-pressed', index === selected));
+      const target = { left: slots[selected].offsetLeft, width: slots[selected].offsetWidth };
+      Object.assign(marker.style, geometry(target.left, target.width));
+      if (!animate || (reduced.matches && !slowPreview)) continue;
+      const oldSlot = slots[previous].offsetLeft + slots[previous].offsetWidth / 2;
+      bar.classList.add('moving');
+      const animation = marker.animate(frames(style, from, target, oldSlot, direction, Math.abs(previous - selected) > 1),
+        { duration: duration * (slowPreview ? 3 : 1), easing: slowPreview ? 'linear' : 'cubic-bezier(.24,.68,.32,1)' });
+      sample.animation = animation;
+      animation.onfinish = () => {
+        if (sample.animation === animation) bar.classList.remove('moving');
+      };
+    }
+    status.textContent = selected ? `${labels[selected]} 字` : '执行 · 不限字数';
+  }
+
+  function select(next, direction = Math.sign(next - selected), animate = true, slowPreview = false) {
+    const previous = selected;
+    selected = next;
+    if (previous !== selected || !animate) render(previous, animate, direction, slowPreview);
+  }
+
+  function stopDemo() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function step(count) {
+    select(cycle(selected + count), Math.sign(count));
+  }
+
+  for (const { bar, slots } of samples) {
+    slots.forEach((slot, index) => slot.addEventListener('click', () => { stopDemo(); select(index); }));
+    bar.addEventListener('wheel', event => {
+      if (event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      stopDemo();
+      const now = performance.now();
+      if (now - lastWheel > 400 || Math.sign(wheelRemainder) !== Math.sign(event.deltaY)) wheelRemainder = 0;
+      lastWheel = now;
+      wheelRemainder += event.deltaY * (event.deltaMode ? 100 : 1);
+      const count = Math.trunc(wheelRemainder / 100);
+      wheelRemainder %= 100;
+      if (count) step(count);
+    }, { passive: false });
+    bar.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      stopDemo();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    });
+  }
+
+  document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => { stopDemo(); step(Number(button.dataset.step)); }));
+  document.querySelector('#compare').addEventListener('click', () => {
+    stopDemo();
+    if (selected !== 2 && selected !== 3) select(2, 0, false);
+    select(selected === 2 ? 3 : 2, undefined, true, true);
+  });
+  document.querySelector('#burst').addEventListener('click', () => {
+    stopDemo();
+    step(1);
+    timers = [setTimeout(() => step(1), 90), setTimeout(() => step(1), 180)];
+  });
+  document.querySelector('#wrap').addEventListener('click', () => {
+    stopDemo();
+    if (selected === 0) step(-1);
+    else {
+      if (selected !== 4) select(4, 1, false);
+      timers = [setTimeout(() => step(1), 60)];
+    }
+  });
+  new ResizeObserver(() => render(selected, false, 0)).observe(samples[0].bar);
+  render(selected, false, 0);
+</script>
+</html>

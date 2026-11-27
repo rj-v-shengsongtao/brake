@@ -1,0 +1,7 @@
+{
+  // CopilotBrake 需要 UIA 能读到聊天输入框的文本。
+  // Chromium 的 native-edit-context 只在 VS Code 无障碍优化模式下
+  // 通过 ValuePattern / TextPattern 暴露内容；关闭时只返回
+  // 「现在无法访问编辑器」占位提示，导致 DraftWriter 永远读到空草稿。
+  "editor.accessibilitySupport": "on"
+}

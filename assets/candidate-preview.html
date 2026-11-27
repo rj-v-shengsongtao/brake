@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刹车片 · 候选条对照</title>
+<style>
+  :root { color-scheme: dark; --stage: #181818; --ink: #e4e1e4; --muted: #aaa6af; --accent: #ff977f; --go: #a5e7c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111113; color: var(--ink); font: 13px "Microsoft YaHei UI", sans-serif; }
+  main { width: min(100% - 16px, 560px); margin: 36px auto; }
+  h1 { margin: 0 0 24px; font-size: 21px; font-weight: 650; }
+  figure { margin: 0 0 20px; }
+  figcaption { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+  .stage { overflow: auto; background: var(--stage); border: 1px solid #303034; }
+  .scene { min-width: 346px; padding: 8px 5px; }
+  .message { color: #aaa7ad; margin: 2px 7px 12px; }
+  .composer { margin: 6px 0 0; border: 1px solid #52525a; border-radius: 7px; background: #202022; color: #ddd; }
+  .draft { padding: 9px 10px 5px; }
+  .composer-footer { display: flex; justify-content: space-between; align-items: center; padding: 1px 9px 6px; color: #aaa; font-size: 11px; }
+  .bar { width: 336px; height: 40px; display: flex; align-items: center; margin-left: auto; white-space: nowrap; }
+  .old { padding: 0 6px; background: #252526; color: #c8c8c8; }
+  .old .meta { width: 60px; color: #aaa; }
+  .old .gear-art { width: 40px; }
+  .old .slot { width: 44px; padding-right: 4px; }
+  .old .slot span { display: grid; height: 28px; place-items: center; }
+  .old .active span { background: #228be6; color: white; }
+  .fresh { --state: var(--accent); padding: 0 6px; border: 1px solid #4d4147; border-radius: 8px; background: linear-gradient(180deg, #2d2a30, #232126); box-shadow: 0 3px 8px #0007; }
+  .fresh.release { --state: var(--go); border-color: #404c47; }
+  .brand { display: flex; align-items: center; gap: 2px; width: 91px; flex: none; }
+  .gear-art { display: block; width: 40px; height: 28px; background: url(icons/brake-gears.svg) no-repeat; flex: none; }
+  .length .gear-art { background-position: -120px 0; }
+  .brand-name { font-weight: 650; font-size: 12px; color: #ece7ec; }
+  .fresh .slot { display: grid; place-items: center; width: 46px; height: 27px; color: #ded8df; font: 550 14px "Bahnschrift", "Microsoft YaHei UI", sans-serif; font-variant-numeric: tabular-nums; }
+  .fresh .run { font: 12px "Microsoft YaHei UI", sans-serif; }
+  .fresh .active { border-radius: 7px; background: var(--state); color: #241a1d; font-size: 17px; font-weight: 700; box-shadow: inset 0 1px #fff6; }
+  .fresh .run.active { font-size: 12px; }
+  .separator { width: 1px; height: 14px; margin: 0 2px; background: #5b535d; }
+  .unit { margin-left: auto; padding-right: 2px; color: var(--muted); font-size: 10px; }
+</style>
+<main>
+  <h1>刹车片 · 候选条对照</h1>
+  <figure>
+    <figcaption>现版 · 300</figcaption>
+    <div class="stage"><div class="scene">
+      <div class="message">把滚轮切档的改动整理成一段说明。</div>
+      <div class="bar old length" role="img" aria-label="现版候选条，当前 300 字">
+        <span class="gear-art" aria-hidden="true"></span><span class="meta">回复长度</span>
+        <span class="slot"><span>执行</span></span><span class="slot"><span>100</span></span><span class="slot active"><span>300</span></span><span class="slot"><span>500</span></span><span class="slot"><span>1000</span></span>
+      </div>
+      <div class="composer"><div class="draft">这轮主要调整滚轮切档和候选条。300字以内回复我。</div><div class="composer-footer"><span>＋　代理</span><span>↑</span></div></div>
+    </div></div>
+  </figure>
+  <figure>
+    <figcaption>新稿 · 300</figcaption>
+    <div class="stage"><div class="scene">
+      <div class="message">把滚轮切档的改动整理成一段说明。</div>
+      <div class="bar fresh length" role="img" aria-label="新候选条，当前 300 字">
+        <span class="brand"><span class="gear-art" aria-hidden="true"></span><span class="brand-name">刹车片</span></span>
+        <span class="slot run">执行</span><span class="separator"></span><span class="slot">100</span><span class="slot active">300</span><span class="slot">500</span><span class="slot">1000</span><span class="unit">字</span>
+      </div>
+      <div class="composer"><div class="draft">这轮主要调整滚轮切档和候选条。300字以内回复我。</div><div class="composer-footer"><span>＋　代理</span><span>↑</span></div></div>
+    </div></div>
+  </figure>
+  <figure>
+    <figcaption>新稿 · 执行</figcaption>
+    <div class="stage"><div class="scene">
+      <div class="message">把滚轮切档的改动整理成一段说明。</div>
+      <div class="bar fresh release" role="img" aria-label="新候选条，当前执行档，不限制字数">
+        <span class="brand"><span class="gear-art" aria-hidden="true"></span><span class="brand-name">刹车片</span></span>
+        <span class="slot run active">执行</span><span class="separator"></span><span class="slot">100</span><span class="slot">300</span><span class="slot">500</span><span class="slot">1000</span><span class="unit">字</span>
+      </div>
+      <div class="composer"><div class="draft">这轮主要调整滚轮切档和候选条。</div><div class="composer-footer"><span>＋　代理</span><span>↑</span></div></div>
+    </div></div>
+  </figure>
+</main>
+</html>

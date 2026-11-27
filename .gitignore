@@ -1,0 +1,64 @@
+# ---- .NET 构建产物 ----
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# 发布产物：由 dotnet publish 重新生成（publish/AOT、publish/Recovered）
+[Pp]ublish/
+!publish/.gitkeep
+
+# ---- Visual Studio / Rider / VS Code ----
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+*.DotSettings.user
+# 保留 .vscode/settings.json（含 accessibilitySupport 等项目级配置）
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# ---- 编译中间产物与符号 ----
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.ipdb
+*.tlog
+*.lastbuildstate
+*.cache
+*.nupkg
+*.snupkg
+project.assets.json
+project.nuget.cache
+*.nuget.g.props
+*.nuget.g.targets
+*.dgspec.json
+*.csproj.FileListAbsolute.txt
+*.Up2Date
+*.editorconfig.bak
+
+# AOT / ILCompiler 中间目录
+*/obj/**/linked/
+*/obj/**/ref/
+*/obj/**/refint/
+
+# ---- 本机 / 临时 ----
+[Tt]emp/
+[Tt]mp/
+*.tmp
+*.log
+*.bak
+*.orig
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 本机测试脚本生成的临时文件
+test-*.local.ps1
